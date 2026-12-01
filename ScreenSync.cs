@@ -13,6 +13,7 @@ public sealed class ScreenSync : IDisposable
     private const double SmoothingReferenceMilliseconds = 120;
     private const double MaximumElapsedMilliseconds = 500;
     private const double SaturationBoost = 1.35;
+    private const double BrightnessGain = 1.10;
     private const double MinimumBrightnessFraction = 0.04;
     private const double HueChangeThresholdDegrees = 1.5;
     private const double SaturationChangeThreshold = 0.02;
@@ -180,7 +181,7 @@ public sealed class ScreenSync : IDisposable
     {
         var (hue, saturation, _) = HueColor.RgbToHsv(color.Red, color.Green, color.Blue);
         var boostedSaturation = Math.Min(1.0, saturation * SaturationBoost);
-        var brightnessFraction = Math.Clamp(color.Luminance, MinimumBrightnessFraction, 1.0);
+        var brightnessFraction = Math.Clamp(color.Luminance * BrightnessGain, MinimumBrightnessFraction, 1.0);
         var brightness = (byte)Math.Clamp(Math.Round(brightnessFraction * HueProtocol.MaximumBrightness), HueProtocol.MinimumBrightness, HueProtocol.MaximumBrightness);
         return new LightOutput(hue, boostedSaturation, brightness);
     }

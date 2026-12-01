@@ -4,10 +4,10 @@ public sealed record Scene(string Name, byte Brightness, ushort? TemperatureMire
 
 public static class Scenes
 {
-    public static readonly Scene Morning = new("Morning", 200, 350, null, null, new TimeOnly(6, 0));
+    public static readonly Scene Morning = new("Morning", 100, 350, null, null, new TimeOnly(7, 0));
     public static readonly Scene Work = new("Work", 254, 300, null, null, new TimeOnly(9, 0));
-    public static readonly Scene Gaming = new("Gaming", 100, null, 28, 0.65, new TimeOnly(18, 0));
-    public static readonly Scene Night = new("Night", 12, 500, null, null, new TimeOnly(23, 0));
+    public static readonly Scene Gaming = new("Gaming", 100, null, 28, 0.65, new TimeOnly(21, 0));
+    public static readonly Scene Night = new("Night", 40, 500, null, null, new TimeOnly(23, 0));
     public static readonly Scene Relax = new("Relax", 110, 460, null, null, null);
 
     public static readonly IReadOnlyList<Scene> All = [Morning, Work, Gaming, Relax, Night];
